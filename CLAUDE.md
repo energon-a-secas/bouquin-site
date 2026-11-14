@@ -58,7 +58,9 @@ Vendored from `packages/neorgon-ui/`: never edit in place, run the sync script i
   Reddit closed self-service API registration on 2025-11-11. `ingest.scan` reads the
   Arctic Shift archive (about 16 minutes behind Reddit) unless the three `REDDIT_*`
   env vars exist, then switches to OAuth by itself. `books:stats` reports which source
-  the last scan used. The credential procedure, with the 2026-09-30 registration
+  the last scan used and how far a backfill has got; the page prints neither (they are
+  operations, not visitor copy), so read them with `npx convex run books:stats --prod`.
+  The credential procedure, with the 2026-09-30 registration
   deadline for pre-existing apps, is echeance's `reddit-data-api-app` tutorial.
 - **Archive listings lie about `num_comments` and `score` for young posts** (0 or 1
   until the archive revisits them, roughly 36 hours later). So the archive rescan

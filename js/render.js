@@ -13,18 +13,15 @@ export function categoryLabel(id) {
   return CATEGORY_LABELS[id] || id;
 }
 
+// The catalog's one computed line: its size and how fresh it is. Which source the last scan
+// read and how far a backfill has got are operations, so they stay out of public copy. With no
+// books yet the grid's empty state speaks and this line stays empty.
 export function renderStats(s) {
   const el = $('stats');
   const st = s.stats;
-  if (!st) { el.textContent = ''; return; }
-  if (!st.books) {
-    el.innerHTML = '<span>No books yet.</span> <span class="muted">The first scan runs within 30 minutes of deployment.</span>';
-    return;
-  }
-  const via = st.lastScan && st.lastScan.source ? (st.lastScan.source === 'reddit' ? ' via Reddit' : ' via the archive') : '';
-  const updated = st.lastIngestAt ? `updated ${relTime(st.lastIngestAt)}${via}` : 'first scan pending';
-  const backfill = st.backfill && st.backfill.running ? ` · <span class="live-dot" aria-hidden="true"></span>backfilling history, ${st.backfill.threads.toLocaleString()} threads so far` : '';
-  el.innerHTML = `<strong>${plural(st.books, 'book')}</strong> from ${plural(st.mentions, 'mention')} across ${plural(st.threads, 'thread')} · ${escHtml(updated)}${backfill}`;
+  if (!st || !st.books) { el.textContent = ''; return; }
+  const updated = st.lastIngestAt ? ` · updated ${relTime(st.lastIngestAt)}` : '';
+  el.innerHTML = `<strong>${plural(st.books, 'book')}</strong> from ${plural(st.mentions, 'mention')} across ${plural(st.threads, 'thread')}${escHtml(updated)}`;
 }
 
 export function renderSort(s) {

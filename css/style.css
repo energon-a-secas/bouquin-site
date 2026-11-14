@@ -692,42 +692,15 @@ button:active,
 }
 .muted { color: var(--text-muted); }
 
-/* ── Hero ──────────────────────────────────────────────────── */
-.hero {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-2);
-}
-.hero__title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  max-width: 22ch;
-}
-@media (min-width: 700px) { .hero__title { font-size: 2rem; } }
-.hero__lead {
-  color: var(--text-secondary);
-  line-height: 1.6;
-  max-width: 62ch;
-}
-.hero__stats {
+/* ── Controls ──────────────────────────────────────────────── */
+.browse { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-2); }
+/* The catalog's computed size and freshness, above the controls that act on it. */
+.browse__stats {
   font-size: var(--text-sm);
   color: var(--text-muted);
   min-height: 1.4em;
 }
-.hero__stats strong { color: var(--text-primary); font-weight: 600; }
-.live-dot {
-  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent-bright); margin-right: 6px; vertical-align: middle;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-bright) 60%, transparent);
-  animation: pulse 1.6s var(--ease-out) infinite;
-}
-@keyframes pulse { to { box-shadow: 0 0 0 8px transparent; } }
-
-/* ── Controls ──────────────────────────────────────────────── */
-.browse { display: flex; flex-direction: column; gap: var(--space-4); }
+.browse__stats strong { color: var(--text-primary); font-weight: 600; }
 .browse__controls {
   display: flex;
   flex-wrap: wrap;
@@ -984,7 +957,7 @@ button:active,
 .skeleton.line--short { width: 55%; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .skeleton, .live-dot { animation: none; }
+  .skeleton { animation: none; }
   .book__open:hover .cover { transform: none; }
 }
 .empty {
