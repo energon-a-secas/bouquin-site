@@ -92,7 +92,7 @@ export function renderGrid(s, { append = false } = {}) {
 }
 
 function emptyCopy(s) {
-  if (s.error) return `<strong>Could not load books.</strong><br><span class="muted">${escHtml(s.error)}</span>`;
+  if (s.error) return `<strong>Could not load books.</strong><br><span class="muted">${escHtml(s.error)}</span><br><button type="button" class="btn btn--secondary" id="retryBooks">Try again</button>`;
   if (s.query) return `<strong>No titles match “${escHtml(s.query)}”.</strong><br><span class="muted">Search matches book titles; try a shorter word, or clear the search.</span>`;
   if (s.category !== 'all') return `<strong>Nothing in ${escHtml(categoryLabel(s.category))} yet.</strong><br><span class="muted">Categories come from Open Library subjects and fill in as threads are read.</span>`;
   return `<strong>Nothing yet.</strong><br><span class="muted">Bouquin reads r/suggestmeabook every 30 minutes. The first books appear after the first scan.</span>`;

@@ -8,6 +8,9 @@ import { bindEvents, loadMeta, loadBooks, openBook } from './events.js';
 
 async function init() {
   readHash(state);
+  // Typed while this module was still loading: the newest wish wins.
+  const typed = document.getElementById('searchInput').value.trim();
+  if (typed) state.query = typed;
   renderSort(state);
   renderStats(state);
   renderPills(state);

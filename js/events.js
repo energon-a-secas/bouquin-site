@@ -177,6 +177,7 @@ export function bindEvents(s) {
   });
 
   $('grid').addEventListener('click', (e) => {
+    if (e.target.closest('#retryBooks')) { loadMeta(s); loadBooks(s); return; }
     const b = e.target.closest('[data-open]');
     if (b) openBook(s, b.dataset.open);
   });
